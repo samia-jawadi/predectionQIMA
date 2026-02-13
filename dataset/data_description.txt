@@ -1,0 +1,28 @@
+JEU DE DONNÉES D'ÉVALUATION IMMOBILIÈRE
+Source : https://www.kaggle.com/c/house-prices-advanced-regression-techniques
+Informations sur le jeu de données :
+
+Nombre total de maisons : 1 460
+Caractéristiques : 81 colonnes
+Période temporelle : ventes entre 2006 et 2010
+
+Colonnes utilisées dans ce projet :
+
+FEATURES:
+OverallQual – Qualité globale des matériaux et finitions (1–10) is the overall house quality good?
+GrLivArea – Surface habitable au-dessus du sol (pieds carrés) is the house spacious?
+GarageCars – Capacité du garage en nombre de voitures (0–4) is there enough space for cars?
+TotalBsmtSF – Surface totale du sous-sol (pieds carrés) is the basement large?
+FullBath – Salles de bain complètes au-dessus du sol (0–3) is there enough bathrooms?
+YearBuilt – Année de construction d'origine is the house modern?
+LotArea – Surface du terrain (pieds carrés) is the lot size big?
+BedroomAbvGr – Chambres au-dessus du sol is there enough bedrooms?
+TotRmsAbvGrd – Nombre total de pièces au-dessus du sol (hors salles de bain) is there enough rooms?
+Fireplaces – Nombre de cheminées is there a fireplace?
+
+TARGET:
+SalePrice – Prix de vente de la propriété en dollars is the house expensive?
+
+Cible :
+
+SalePrice : Prix de vente de la propriété en dollars

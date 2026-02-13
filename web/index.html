@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قيمة | QimaAI | Évaluation Immobilière de Prestige</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #60a5fa;
+      --primary-dark: #1d4ed8;
+      --secondary: #7c3aed;
+      --accent: #ec4899;
+      --gold: #fbbf24;
+      --dark: #111827;
+      --darker: #0f172a;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --gray-light: #e2e8f0;
+      --glass: rgba(255, 255, 255, 0.05);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: var(--light);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Arrière-plan Élégant */
+    .elegant-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      background: radial-gradient(circle at 20% 80%,
+          rgba(37, 99, 235, 0.08) 0%,
+          transparent 50%),
+        radial-gradient(circle at 80% 20%,
+          rgba(124, 58, 237, 0.05) 0%,
+          transparent 50%),
+        linear-gradient(180deg, var(--darker) 0%, #1e293b 100%);
+    }
+
+    /* Grille Subtile */
+    .subtle-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px,
+          transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 80px 80px;
+      z-index: -2;
+      opacity: 0.3;
+    }
+
+    /* Éléments Flottants */
+    .floating-element {
+      position: fixed;
+      border-radius: 50%;
+      background: linear-gradient(135deg,
+          rgba(37, 99, 235, 0.1),
+          rgba(236, 72, 153, 0.1));
+      filter: blur(40px);
+      z-index: -1;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+
+      33% {
+        transform: translate(30px, -50px) rotate(120deg);
+      }
+
+      66% {
+        transform: translate(-20px, 20px) rotate(240deg);
+      }
+    }
+
+    /* Conteneur */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Navigation */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      box-shadow: 0 8px 32px rgba(37, 99, 235, 0.3);
+      transition: var(--transition);
+    }
+
+    .logo:hover .logo-icon {
+      transform: rotate(15deg) scale(1.05);
+    }
+
+    .logo-text {
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-subtext {
+      font-size: 12px;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: -4px;
+    }
+
+    /* Section Héro */
+    .hero {
+      text-align: center;
+      padding: 80px 0 120px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, var(--light), var(--primary-light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -1px;
+    }
+
+    .hero-subtitle {
+      font-size: 20px;
+      color: var(--gray-light);
+      max-width: 600px;
+      margin: 0 auto 48px;
+      opacity: 0.9;
+    }
+
+    /* Grille de Statistiques */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-top: 64px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 32px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15);
+    }
+
+    .stat-icon {
+      font-size: 32px;
+      color: var(--primary-light);
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--light);
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Contenu Principal */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin: 80px 0 120px;
+    }
+
+    /* Carte Élégante */
+    .elegant-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      border-radius: 32px;
+      padding: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: var(--transition);
+    }
+
+    .elegant-card:hover {
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-header {
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .card-title {
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--light);
+      margin-bottom: 12px;
+    }
+
+    .card-subtitle {
+      font-size: 16px;
+      color: var(--gray);
+    }
+
+    /* Éléments de Formulaire */
+    .form-group {
+      margin-bottom: 32px;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      color: var(--light);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .form-label span {
+      color: var(--gray);
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .elegant-input {
+      width: 100%;
+      padding: 18px 24px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      color: var(--light);
+      font-size: 16px;
+      font-family: "Inter", sans-serif;
+      transition: var(--transition);
+    }
+
+    .elegant-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+
+    .elegant-input::placeholder {
+      color: var(--gray);
+    }
+
+    /* Curseur Élégant */
+    .elegant-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg,
+          rgba(37, 99, 235, 0.2),
+          rgba(124, 58, 237, 0.2));
+      border-radius: 2px;
+      outline: none;
+      margin: 20px 0;
+    }
+
+    .elegant-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: white;
+      cursor: pointer;
+      border: 3px solid var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      transition: var(--transition);
+    }
+
+    .elegant-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    /* Bouton Primaire */
+    .primary-btn {
+      width: 100%;
+      padding: 22px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 600;
+      font-family: "Inter", sans-serif;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 40px;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.3);
+    }
+
+    .primary-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Affichage du Prix */
+    .price-display {
+      text-align: center;
+      padding: 48px;
+      background: linear-gradient(135deg,
+          rgba(37, 99, 235, 0.1),
+          rgba(124, 58, 237, 0.05));
+      border-radius: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin: 40px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-display::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(transparent,
+          var(--primary),
+          var(--secondary),
+          transparent 30%);
+      animation: rotate 10s linear infinite;
+      opacity: 0.05;
+    }
+
+    .price-label {
+      font-size: 16px;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .price-value {
+      font-family: "Playfair Display", serif;
+      font-size: 72px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary-light), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 16px 0;
+      position: relative;
+    }
+
+    .confidence {
+      font-size: 16px;
+      color: var(--gray);
+      margin-top: 20px;
+    }
+
+    .confidence span {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Analyse des Caractéristiques */
+    .feature-analysis {
+      margin-top: 48px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 16px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: var(--transition);
+    }
+
+    .feature-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .feature-name {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--light);
+      font-weight: 500;
+    }
+
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(37, 99, 235, 0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-light);
+    }
+
+    .feature-bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      margin: 0 20px;
+      overflow: hidden;
+    }
+
+    .feature-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 3px;
+      width: 0%;
+      transition: width 1.5s ease-out;
+    }
+
+    .feature-percentage {
+      color: var(--light);
+      font-weight: 600;
+      min-width: 60px;
+      text-align: right;
+    }
+
+    /* Animation de Chargement */
+    .elegant-loader {
+      display: none;
+      text-align: center;
+      padding: 48px;
+    }
+
+    .loader-ring {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px;
+      position: relative;
+    }
+
+    .loader-ring::before,
+    .loader-ring::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      animation: spin 1.5s linear infinite;
+    }
+
+    .loader-ring::before {
+      border-top-color: var(--primary);
+    }
+
+    .loader-ring::after {
+      border-top-color: var(--accent);
+      animation-delay: -0.75s;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Pied de page */
+    .footer {
+      text-align: center;
+      padding: 64px 0;
+      margin-top: 80px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-text {
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    /* Indicateur d'État */
+    .status-indicator {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 12px 24px;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 1000;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      transition: var(--transition);
+    }
+
+    .status-dot.online {
+      background: #10b981;
+      box-shadow: 0 0 12px #10b981;
+    }
+
+    /* Design Réactif */
+    @media (max-width: 1200px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-title {
+        font-size: 48px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero {
+        padding: 48px 0 80px;
+      }
+
+      .hero-title {
+        font-size: 36px;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .elegant-card {
+        padding: 32px 24px;
+      }
+
+      .price-value {
+        font-size: 48px;
+      }
+
+      .nav-bar {
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+      }
+    }
+
+    /* Classes Utilitaires */
+    .mb-4 {
+      margin-bottom: 16px;
+    }
+
+    .mb-8 {
+      margin-bottom: 32px;
+    }
+
+    .mt-4 {
+      margin-top: 16px;
+    }
+
+    .mt-8 {
+      margin-top: 32px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .text-gray {
+      color: var(--gray);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Éléments d'Arrière-plan Élégants -->
+  <div class="elegant-bg" id="elegantBg"></div>
+  <div class="subtle-grid"></div>
+
+  <!-- Indicateur d'État -->
+  <div class="status-indicator">
+    <div class="status-dot" id="statusDot"></div>
+    <span id="statusText">Connexion...</span>
+  </div>
+
+  <div class="container">
+    <!-- Navigation -->
+    <nav class="nav-bar">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-home"></i>
+        </div>
+        <div>
+          <div class="logo-text">قيمة | QimaAI</div>
+          <div class="logo-subtext">Évaluation Immobilière Premium</div>
+        </div>
+      </a>
+    </nav>
+
+    <!-- Section Héro -->
+    <section class="hero">
+      <h1 class="hero-title">Précision de l'Évaluation Immobilière</h1>
+      <p class="hero-subtitle">
+        Des informations avancées basées sur l'IA pour les propriétés de luxe. Découvrez l'avenir de l'évaluation immobilière avec une précision inégalée.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
+          <div class="stat-value">94.2%</div>
+          <div class="stat-label">Taux de Précision</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+          <div class="stat-value">0.8s</div>
+          <div class="stat-label">Temps de Réponse</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-database"></i></div>
+          <div class="stat-value">80+</div>
+          <div class="stat-label">Caractéristiques Analysées</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-tree"></i></div>
+          <div class="stat-value">200</div>
+          <div class="stat-label">Arbres de Décision</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <div class="content-grid">
+      <!-- Panneau d'Entrée -->
+      <div class="elegant-card">
+        <div class="card-header">
+          <h2 class="card-title">Détails de la Propriété</h2>
+          <p class="card-subtitle">
+            Entrez les spécifications de la propriété pour l'évaluation
+          </p>
+        </div>
+
+        <form id="predictionForm">
+          <div class="form-group">
+            <label class="form-label">
+              Qualité Globale
+              <span>Note 1-10</span>
+            </label>
+            <div style="display: flex; gap: 24px; align-items: center">
+              <input type="range" id="OverallQual" min="1" max="10" value="7" class="elegant-slider" />
+              <input type="number" id="OverallQualValue" min="1" max="10" value="7" class="elegant-input"
+                style="width: 100px" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Surface Habitable
+              <span>Pieds carrés</span>
+            </label>
+            <input type="number" id="GrLivArea" value="1500" class="elegant-input" placeholder="Entrer la surface habitable" />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+            <div class="form-group">
+              <label class="form-label">
+                Capacité Garage
+                <span>Nombre de voitures</span>
+              </label>
+              <input type="number" id="GarageCars" min="0" max="5" value="2" class="elegant-input" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                Surface Sous-sol
+                <span>Pieds carrés</span>
+              </label>
+              <input type="number" id="TotalBsmtSF" value="900" class="elegant-input" />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+            <div class="form-group">
+              <label class="form-label">
+                Année de Construction
+                <span>Année</span>
+              </label>
+              <input type="number" id="YearBuilt" min="1800" max="2024" value="2000" class="elegant-input" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                Surface Terrain
+                <span>Pieds carrés</span>
+              </label>
+              <input type="number" id="LotArea" value="8000" class="elegant-input" />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+            <div class="form-group">
+              <label class="form-label">
+                Salles de Bain
+                <span>Salles de bain complètes</span>
+              </label>
+              <input type="number" id="FullBath" min="0" max="5" value="2" class="elegant-input" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                Chambres
+                <span>Hors sol</span>
+              </label>
+              <input type="number" id="BedroomAbvGr" min="0" max="10" value="3" class="elegant-input" />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+            <div class="form-group">
+              <label class="form-label">
+                Pièces Totales
+                <span>Hors sol</span>
+              </label>
+              <input type="number" id="TotRmsAbvGrd" min="1" max="15" value="6" class="elegant-input" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                Cheminées
+                <span>Nombre</span>
+              </label>
+              <input type="number" id="Fireplaces" min="0" max="5" value="1" class="elegant-input" />
+            </div>
+          </div>
+
+          <button type="button" class="primary-btn" onclick="calculatePrice()">
+            <i class="fas fa-calculator"></i>
+            Estimer la Valeur
+          </button>
+
+          <div class="elegant-loader" id="elegantLoader">
+            <div class="loader-ring"></div>
+            <p class="text-gray mt-8">Analyse des données de la propriété par l'IA...</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Panneau de Sortie -->
+      <div class="elegant-card">
+        <div class="card-header">
+          <h2 class="card-title">Résultats de l'Évaluation</h2>
+          <p class="card-subtitle">Analyse de la valeur marchande par l'IA</p>
+        </div>
+
+        <!-- Affichage du Prix -->
+        <div class="price-display">
+          <div class="price-label">Valeur Marchande Estimée</div>
+          <div class="price-value" id="priceValue">$ --</div>
+          <div class="confidence">
+            Confiance IA: <span id="confidenceScore">--%</span>
+          </div>
+        </div>
+
+        <!-- Analyse des Caractéristiques -->
+        <div class="feature-analysis" id="featureAnalysis">
+          <div class="text-center text-gray mt-8 mb-8">
+            <i class="fas fa-chart-bar mb-4" style="font-size: 32px"></i>
+            <p>L'analyse de l'impact des caractéristiques apparaîtra ici</p>
+            <p class="text-gray">Principales caractéristiques influentes affichées</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pied de Page -->
+    <footer class="footer">
+      <p class="footer-text">
+        © 2024 QimaAI. Plateforme d'évaluation immobilière premium.
+      </p>
+      <p class="footer-text mt-4">
+        Propulsé par des algorithmes d'apprentissage automatique avancés.
+      </p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
